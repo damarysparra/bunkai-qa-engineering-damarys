@@ -719,9 +719,10 @@ function walkSkillMarkdown(dir: string, files: string[] = []): string[] {
 
 /** Map a SKILLS_DIR-rooted file path to its owning skill slug, or null. */
 function skillSlugForFile(file: string): string | null {
-  const prefix = `${SKILLS_DIR}/`;
-  if (!file.startsWith(prefix)) { return null; }
-  const rest = file.slice(prefix.length);
+  const normalFile = file.replace(/\\/g, '/');
+  const normalPrefix = `${SKILLS_DIR.replace(/\\/g, '/')}/`;
+  if (!normalFile.startsWith(normalPrefix)) { return null; }
+  const rest = normalFile.slice(normalPrefix.length);
   const slash = rest.indexOf('/');
   return slash === -1 ? rest : rest.slice(0, slash);
 }
